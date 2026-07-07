@@ -62,6 +62,13 @@ def score_evidence(
     else:
         evidence_strength = "WEAK"
 
+    # Promote medium/high-credibility evidence when the composite score is decisive.
+    if evidence_strength == "WEAK" and credibility_norm in {"HIGH", "MEDIUM"}:
+        if stance_norm == "SUPPORTS" and score >= 0.75:
+            evidence_strength = "STRONG"
+        elif stance_norm == "REFUTES" and score >= 0.45:
+            evidence_strength = "COUNTER"
+
     # Safeguard: clear direct matches should not be dragged down by moderate similarity.
     if direct_match and evidence_strength == "STRONG":
         score = max(score, 0.7)

@@ -77,30 +77,61 @@ def get_verdict(evidences: List[dict]) -> dict:
         f"supports={supports_count}, refutes={refutes_count}, ignored={ignored_count}"
     )
 
-    if supports_count > refutes_count and (strong_support_count >= 1 or direct_support_count >= 1):
+    LIKELY_TRUE_CONFIDENCE = 0.75
+    LIKELY_FALSE_CONFIDENCE = 0.40
+
+    if supports_count > refutes_count:
         confidence = _compute_confidence([float(item.get("score", 0.0)) for item in supporting])
-        verdict = "LIKELY_TRUE"
-        reason = (
-            f"Supportive evidence outweighs refuting evidence "
-            f"({supports_count} SUPPORTS vs {refutes_count} REFUTES), "
-            f"with {strong_support_count} strong support item(s) and "
-            f"{direct_support_count} direct factual match(es)."
+        has_decisive_support = (
+            strong_support_count >= 1
+            or direct_support_count >= 1
+            or confidence >= LIKELY_TRUE_CONFIDENCE
         )
-    elif refutes_count > supports_count and (strong_refute_count >= 1 or direct_refute_count >= 1):
+        if has_decisive_support:
+            verdict = "LIKELY_TRUE"
+            reason = (
+                f"Supportive evidence outweighs refuting evidence "
+                f"({supports_count} SUPPORTS vs {refutes_count} REFUTES), "
+                f"with {strong_support_count} strong support item(s), "
+                f"{direct_support_count} direct factual match(es), "
+                f"and {confidence:.0%} aggregate confidence."
+            )
+        else:
+            verdict = "UNVERIFIED"
+            reason = (
+                "Supportive evidence exists but confidence is too low to confirm "
+                f"({supports_count} SUPPORTS vs {refutes_count} REFUTES, "
+                f"{confidence:.0%} confidence)."
+            )
+    elif refutes_count > supports_count:
         confidence = _compute_confidence([float(item.get("score", 0.0)) for item in refuting])
-        verdict = "LIKELY_FALSE"
-        reason = (
-            f"Refuting evidence outweighs supportive evidence "
-            f"({refutes_count} REFUTES vs {supports_count} SUPPORTS), "
-            f"with {strong_refute_count} strong refute item(s) and "
-            f"{direct_refute_count} direct factual match(es)."
+        has_decisive_refute = (
+            strong_refute_count >= 1
+            or direct_refute_count >= 1
+            or confidence >= LIKELY_FALSE_CONFIDENCE
         )
+        if has_decisive_refute:
+            verdict = "LIKELY_FALSE"
+            reason = (
+                f"Refuting evidence outweighs supportive evidence "
+                f"({refutes_count} REFUTES vs {supports_count} SUPPORTS), "
+                f"with {strong_refute_count} strong refute item(s), "
+                f"{direct_refute_count} direct factual match(es), "
+                f"and {confidence:.0%} aggregate confidence."
+            )
+        else:
+            verdict = "UNVERIFIED"
+            reason = (
+                "Refuting evidence exists but confidence is too low to confirm "
+                f"({refutes_count} REFUTES vs {supports_count} SUPPORTS, "
+                f"{confidence:.0%} confidence)."
+            )
     else:
         confidence = _compute_confidence([float(item.get("score", 0.0)) for item in valid_evidences])
         verdict = "UNVERIFIED"
         reason = (
-            "Evidence is inconclusive: support/refute balance or strong-evidence "
-            f"requirement not met ({supports_count} SUPPORTS, {refutes_count} REFUTES)."
+            "Evidence is inconclusive: support and refute counts are balanced "
+            f"({supports_count} SUPPORTS, {refutes_count} REFUTES)."
         )
 
     return {

@@ -1,6 +1,11 @@
-# VeritasAI: Methodology & Architecture Diagram
+# Veritas AI: Methodology & Architecture Diagram
 
-This document contains a structured, high-resolution visual representation of the VeritasAI methodology, breaking down the flow from frontend interaction, through API routing, web crawling, AI analysis, stance evaluation, scoring, and verdict aggregation.
+## Pipeline Flowchart
+![Veritas AI Methodology Flowchart](file:///c:/Users/Yatheesh/OneDrive/Desktop/new%20fake_news_project/veritasai_methodology_flowchart.png)
+
+---
+
+This document contains a structured, high-resolution visual representation of the Veritas AI methodology, breaking down the flow from frontend interaction, through API routing, article data retrieval, AI analysis, stance evaluation, scoring, and verdict aggregation.
 
 ## Methodology Pipeline Diagram
 

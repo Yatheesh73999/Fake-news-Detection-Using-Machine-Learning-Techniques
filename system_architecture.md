@@ -1,4 +1,9 @@
-# VeritasAI: Complete System Architecture & Data Flow
+# Veritas AI: Complete System Architecture & Data Flow
+
+## System Architecture Diagram
+![Veritas AI Modern Architecture](file:///c:/Users/Yatheesh/OneDrive/Desktop/new%20fake_news_project/veritasai_modern_architecture.png)
+
+---
 
 This document provides a highly detailed, step-by-step explanation of exactly how your Fake News Detection project functions. It tracks the life of a single "claim" from the moment the user types it into the browser, through the entire backend AI pipeline, and back to the user interface.
 
