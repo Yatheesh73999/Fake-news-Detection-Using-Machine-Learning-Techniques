@@ -69,11 +69,14 @@ score.
 
 <div align="center">
 
-<img src="assets/project-preview.jpg"
-     alt="VERITAS AI Application Interface"
-     width="95%"/>
+<img width="915" height="920" alt="image" src="https://github.com/user-attachments/assets/0cea3965-1cdb-46e1-a686-d433d3ca80de" />
+
+
+
 
 <sub>
+
+  
 VERITAS AI — Interactive Claim Verification Dashboard.
 Screenshot illustrates an observed false-positive case
 during prototype testing.
